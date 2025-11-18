@@ -1,5 +1,4 @@
 "use server";
-
 import {UrlAlias} from "@/types/UrlAlias";
 import getCollection, { URL_COLLECTION } from "@/db";
 
@@ -10,13 +9,10 @@ export default async function createShortUrl(alias:string, url: string): Promise
     try {
         new URL(url);
     } catch {
-        console.error("AAAAAA", url);
         throw new Error("Invalid URL");
     }
 
     if (await collection.findOne({alias})) {
-        console.error("bbbbb", url);
-
         throw new Error("Alias already taken")
     }
 

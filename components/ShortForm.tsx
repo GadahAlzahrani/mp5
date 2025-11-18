@@ -23,7 +23,7 @@ export default function ShortForm (){
 
 
         catch(err: any) {
-            setError(err.message);
+            setError("An error occurred, either invalid URL or already taken alias");
         }
     }
 
